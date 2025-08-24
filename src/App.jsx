@@ -1,71 +1,61 @@
-import { useState } from 'react'
-import Navbar from './components/Navbar.jsx'
-import Sidebar from './components/Sidebar.jsx'
+import { useState } from "react";
+import "./styles/global.css"; // all CSS här
 
+// Layout-komponenter
+import Navbar from "./components/Navbar.jsx";
+import Sidebar from "./components/Sidebar.jsx";
+
+// Nya uppgiftskomponenter
+import Header from "./components/Header.jsx";
+import PostList from "./components/PostList.jsx";
+import TagList from "./components/TagList.jsx";
 
 export default function App() {
-const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  // enkel state om du vill toggla sidomeny i mobil (kan ignoreras om du vill)
+  const [showSidebar, setShowSidebar] = useState(false);
 
+  return (
+    <div className="app">
+      {/* NAVBAR */}
+      <header className="navbar">
+        <div className="navbar-inner">
+          <div className="brand">
+            <span className="brand-dot" aria-hidden="true"></span>
+            <strong>My React App</strong>
+          </div>
 
-const openSidebar = () => setIsSidebarOpen(true)
-const closeSidebar = () => setIsSidebarOpen(false)
+          {/* Hamburger för mobil */}
+          <button
+            className="hamburger"
+            onClick={() => setShowSidebar((v) => !v)}
+            aria-label="Öppna stäng sidomeny"
+          >
+            ☰
+          </button>
 
+          <Navbar />
+        </div>
+      </header>
 
-return (
-<div className="app-shell">
-<header className="navbar">
-<div className="navbar-inner">
-<div className="brand" aria-label="Brand">
-<span className="brand-badge" aria-hidden="true" />
-<span>My React App</span>
-</div>
+      {/* HUVUDLAYOUT: sidebar (vänster) + main (höger) */}
+      <div className="layout">
+        <aside className={`side ${showSidebar ? "side--open" : ""}`}>
+          <Sidebar />
+        </aside>
 
+        <main className="main">
+          {/* Component 1 – Header */}
+          <Header />
 
-<Navbar onHamburgerClick={openSidebar} />
-</div>
-</header>
-
-
-<div className="shell-row" role="presentation">
-{/* Desktop sidebar */}
-<aside className="sidebar" aria-label="Sidomeny (desktop)" role="complementary">
-<Sidebar />
-</aside>
-
-
-<main role="main" aria-live="polite">
-<h1>Välkommen 👋</h1>
-<p>
-Detta är en enkel demoview. Enligt uppgiften behövs ingen router – länkarna
-i navbar & sidebar kan peka till sektioner eller vara platshållare.
-</p>
-<section style={{marginTop: 16}}>
-<h2 id="home">Home</h2>
-<p>Startsida / information…</p>
-<h2 id="about" style={{marginTop: 24}}>About</h2>
-<p>Om projektet…</p>
-<h2 id="contact" style={{marginTop: 24}}>Contact Us</h2>
-<p>Kontaktinformation…</p>
-</section>
-</main>
-</div>
-
-
-{/* Mobile drawer (off‑canvas) */}
-<div
-className="sidebar-drawer"
-aria-hidden={!isSidebarOpen}
-aria-label="Sidomeny (mobil)"
->
-<div className="drawer-backdrop" onClick={closeSidebar} />
-<aside className="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-<div style={{display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12}}>
-<h2 id="drawer-title" style={{fontSize:16, margin:0, color:'var(--muted)'}}>Meny</h2>
-<button onClick={closeSidebar} aria-label="Stäng meny" className="hamburger">✕</button>
-</div>
-<Sidebar onNavigate={closeSidebar} />
-</aside>
-</div>
-</div>
-)
+          {/* Två kolumner i main: PostList (mitten) + TagList (höger) */}
+          <div className="content">
+            <PostList />
+            <aside className="tags">
+              <TagList />
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
 }
