@@ -1,0 +1,136 @@
+/* ====== Bas & variabler ====== */
+:root {
+    --bg: #0b0f14;
+    --panel: #111821;
+    --panel-2: #0e131a;
+    --text: #e8edf3;
+    --muted: #9fb1c5;
+    --brand: #4f9cff;
+    --brand-strong: #2f7ce6;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(0,0,0,0.25);
+    }
+    
+    
+    * { box-sizing: border-box; }
+    html, body, #root { height: 100%; }
+    body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg), #06090d);
+    color: var(--text);
+    font: 500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    
+    /* ====== Layout-ram ====== */
+    .app-shell {
+    display: grid;
+    grid-template-rows: 64px 1fr; /* navbar höjd + innehåll */
+    height: 100dvh; /* mobilvänlig viewport */
+    }
+    
+    
+    /* Innehållsrad: sidebar + main */
+    .shell-row {
+    display: grid;
+    grid-template-columns: 260px 1fr; /* sidebar bredvid main */
+    gap: 16px;
+    padding: 16px;
+    }
+    
+    
+    main {
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    }
+    
+    
+    /* ====== Navbar ====== */
+    .navbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--panel) 75%, transparent);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .navbar-inner {
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 0 16px;
+    max-width: 1200px; margin: 0 auto;
+    }
+    .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; letter-spacing: 0.2px;
+    }
+    .brand-badge {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+    box-shadow: inset 0 0 12px rgba(255,255,255,0.2), 0 6px 18px rgba(79,156,255,0.35);
+    }
+    
+    
+    .nav-links {
+    display: flex; align-items: center; gap: 12px;
+    }
+    .nav-link {
+    text-decoration: none; color: var(--text);
+    }
+
+    /* Hamburger (visas på mobil) */
+.hamburger {
+    display: none; /* desktop: dold */
+    background: transparent; color: var(--text);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 8px 10px;
+    }
+    .hamburger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    
+    
+    /* ====== Sidebar ====== */
+    .sidebar {
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    position: relative;
+    }
+    .sidebar h2 { font-size: 14px; font-weight: 800; color: var(--muted); margin: 6px 0 12px; }
+    .side-link {
+    display: block; text-decoration: none; color: var(--text);
+    padding: 10px 12px; border-radius: 10px; margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--panel-2);
+    }
+    .side-link:hover, .side-link:focus-visible {
+    background: color-mix(in srgb, var(--brand) 15%, var(--panel-2));
+    border-color: color-mix(in srgb, var(--brand) 25%, rgba(255,255,255,0.1));
+    outline: none;
+    }
+    
+    
+    /* ====== Responsivitet ====== */
+    @media (max-width: 900px) {
+    .shell-row {
+    grid-template-columns: 1fr; /* göm sidokolumnen i griden – vi hanterar den off-canvas */
+    }
+    .hamburger { display: inline-flex; align-items: center; gap: 8px; }
+    
+    
+    /* Off-canvas sidebar overlay */
+    .sidebar-drawer {
+    position: fixed; inset: 0; z-index: 60; display: none;
+    }
+    .sidebar-drawer[aria-hidden="false"] { display: block; }
+    .drawer-backdrop {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+    }
+    .drawer-panel {
+    position: absolute; top: 0; left: 0; height: 100%; width: min(82vw, 320px);
+    background: var(--panel); border-right: 1px solid rgba(255,255,255,0.08);
+    padding: 16px; transform: translateX(-100%);
+    transition: transform 220ms ease;
+    }
+    .sidebar-drawer[aria-hidden="false"] .drawer-panel { transform: translateX(0); }
+    }
